@@ -48,7 +48,9 @@ async function loadAudioFile(baseUrl: string, key: string, fileName: string): Pr
 
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
         try {
-            const response = await fetch(url, { cache: 'force-cache' });
+            // credentials: the API sits on another origin and private repositories
+            // need the session cookie to serve their keysounds
+            const response = await fetch(url, { cache: 'force-cache', credentials: 'include' });
 
             if (response.status === 429) {
                 if (attempt < MAX_RETRIES) {

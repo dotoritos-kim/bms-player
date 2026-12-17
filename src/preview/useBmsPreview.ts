@@ -155,7 +155,7 @@ export function useBmsPreview(options: BmsPreviewOptions): [BmsPreviewState, Bms
                 const url = hasSpecialChars
                     ? `${baseUrl}?path=${encodeURIComponent(path)}`
                     : `${baseUrl}/${path.split('/').map(segment => encodeURIComponent(segment)).join('/')}`;
-                const response = await fetch(url, { method: 'HEAD' });
+                const response = await fetch(url, { method: 'HEAD', credentials: 'include' });
                 if (response.ok) {
                     return url;
                 }
